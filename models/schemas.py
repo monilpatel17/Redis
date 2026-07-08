@@ -1,0 +1,16 @@
+from pydantic import BaseModel
+
+# Base schema with common attributes
+class ItemBase(BaseModel):
+    name: str
+    description: str = None
+
+# Schema for creating a new item
+class ItemCreate(ItemBase):
+    pass
+
+class Item(ItemBase):
+    id: int
+    
+    class Config:
+        orm_mode = True
